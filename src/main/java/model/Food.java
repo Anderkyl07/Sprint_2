@@ -11,6 +11,10 @@ public abstract class Food {
         this.isVegetarian = isVegetarian;
     }
 
+    public Food() {
+
+    }
+
     public int getAmount() { // количество
         return amount;
     }
@@ -22,4 +26,5 @@ public abstract class Food {
     public boolean isVegetarian() { //веган или нет
         return isVegetarian;
     }
+
 }

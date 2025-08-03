@@ -1,14 +1,19 @@
 
 package service;
 
+import model.Apple;
 import model.Food;
+import model.constants.Colour;
 import model.constants.Discount;
 
-public class ShoppingCart  {
+import java.util.Dictionary;
 
-    private final Food[] foods;
+public class ShoppingCart {
+
+    private Food[] foods;
 
     public ShoppingCart(Food[] foods) {
+        super();
         this.foods = foods;
     }
 
@@ -24,28 +29,30 @@ public class ShoppingCart  {
 
     // Общая сумма со скидками
     public double getTotalPriceWithDiscounts() {
-        double sum = 0.0;
-        double sum2 = 0.0;
+        double total = 0.0;
         for (Food food : foods) {
-            if (food.isVegetarian()) {
-                sum2 += food.getAmount() * food.getPrice();
-            }
-            sum += food.getAmount() * food.getPrice();
-        }
-        sum2 = (sum2 / 100) * Discount.RED_APPLE_DISCOUNT;
-        sum += sum2;
-        return sum;
-    }
-
-    //Общая сумма всех вегетарианских продуктов без скидки
-    public double getTotalVegetarianPrice() {
-        double sum = 0.0;
-        for (Food food : foods) {
-            if (food.isVegetarian()) {
-                sum += food.getAmount() * food.getPrice();
+            double sum = food.getAmount() * food.getPrice();
+            if (food instanceof Apple) {
+                Apple apple = (Apple) food;
+                if (apple.getColor().equals(Colour.RED)) {
+                    sum = (sum / 100) * Discount.RED_APPLE_DISCOUNT;
+                } total = total + sum;
+            } else {
+                total = total + sum;
             }
         }
-        return sum;
+        return total;
     }
 
-}
+        //Общая сумма всех вегетарианских продуктов без скидки
+        public double getTotalVegetarianPrice() {
+            double sum = 0.0;
+            for (Food food : foods) {
+                if (food.isVegetarian()) {
+                    sum += food.getAmount() * food.getPrice();
+                }
+            }
+            return sum;
+        }
+    }
+
