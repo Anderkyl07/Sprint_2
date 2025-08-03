@@ -7,7 +7,7 @@ import model.constants.Discount;
 
 public class ShoppingCart  {
 
-    private Food[] foods;
+    private final Food[] foods;
 
     public ShoppingCart(Food[] foods) {
         this.foods = foods;
@@ -19,6 +19,7 @@ public class ShoppingCart  {
         for (Food food : foods) {
             sum += food.getAmount() * food.getPrice();
         }
+
         return sum;
     }
 
