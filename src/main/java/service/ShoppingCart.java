@@ -2,7 +2,6 @@
 package service;
 
 import model.Food;
-import model.Discountable;
 import model.constants.Discount;
 
 public class ShoppingCart  {

@@ -10,9 +10,9 @@ public class Apple extends Food implements Discountable {
     public Apple(int amount, double price, String colour) {
         super(amount, price, true);
         this.colour = colour;
-     //   if ("red".equals(this.colour)) {
-     //      getDiscount();
-     //   }
+        if (Colour.RED.equals(this.colour)) {
+          getDiscount();
+        }
     }
 
     @Override
